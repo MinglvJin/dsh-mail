@@ -1,0 +1,67 @@
+{
+  "name": "@ander_kim/dsh-mail",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness 邮件应用插件：以 Himalaya 为邮件引擎，提供收件箱、阅读、撰写、回复、转发与多账户管理。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/*.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mail",
+    "email",
+    "himalaya",
+    "imap",
+    "smtp"
+  ],
+  "author": "ander_kim <Minglv_Jin@163.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/MinglvJin/dsh-mail#readme",
+  "bugs": {
+    "url": "https://github.com/MinglvJin/dsh-mail/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MinglvJin/dsh-mail.git"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.3.0-rc.5 <0.4.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}

@@ -1,0 +1,6 @@
+# 注册 @ander_kim/dsh-mail 邮件应用插件（宿主半 + 浏览器半）。
+# 宿主半：himalaya 执行器、$DSH_HOME/mail 配置管理、/api/dsh-mail/* 路由。
+# 浏览器半：侧边栏「邮件」入口 + main 面板覆盖层 UI。
+- insert:
+    - id: dsh-mail
+      name: '@ander_kim/dsh-mail'
