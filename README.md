@@ -16,9 +16,9 @@
 
 - DeepSeek Harness `>=0.3.0-rc.5 <0.4.0`（当前验证版本 `0.3.0-rc.5`）。
 - [Himalaya](https://github.com/pimalaya/himalaya) **>= 2.2.1**。该版本修复了 SMTP 发送时可能泄露 Bcc 头的问题；插件发送前也会检查版本。
-- 已在 macOS 上验证；Linux/Windows 未实测。
+- 平台状态：macOS 已验证；Linux 与 Windows 尚未实测（Windows 上文件权限语义与 POSIX 不同，不能视为等效保护）。
 
-安装 Himalaya（macOS 示例）：
+安装 Himalaya（macOS 已验证，以下为 Homebrew 示例；其他平台请先确认 `himalaya` 可在 PATH 中找到且版本不低于 2.2.1）：
 
 ```sh
 brew install himalaya
@@ -47,7 +47,7 @@ dsh plugin --profile desktop add ./
 
 - 邮件操作通过 DSH 已认证的 `/api` 桥接路由完成；插件不开放独立的公网接口。
 - 调用 Himalaya 时使用 `spawn(binary, argv)` 参数数组，不经过 shell；输出和超时均有上限。
-- 账户密码以 **明文** 保存在 `$DSH_HOME/mail/config.toml`，文件权限 `0600`、配置目录权限 `0700`，仅依赖本机用户权限保护，**没有使用系统钥匙串**。建议使用邮箱服务商提供的应用专用密码/授权码，不要使用主账号密码。
+- 账户密码以 **明文** 保存在 `$DSH_HOME/mail/config.toml`；在 POSIX 平台上文件权限设置为 `0600`、配置目录为 `0700`，Windows 不适用这套权限语义且尚未验证。插件仅依赖本机文件权限保护，**没有使用系统钥匙串**。建议使用邮箱服务商提供的应用专用密码/授权码，不要使用主账号密码。
 - 配置文件或配置目录若被替换为符号链接/非普通文件，插件会拒绝写入；配置损坏时不会覆盖原文件。
 - HTML 邮件在 `sandbox="allow-popups"` 的 iframe 中渲染，不授予 `allow-same-origin` 或 `allow-scripts`，并设置 `default-src 'none'` 等严格 CSP；默认拦截远程图片且不发送 Referer。
 - 发送时，插件把 Bcc 写入交给 Himalaya 的原始邮件，由 Himalaya 2.2.1+ 将密送地址加入 SMTP 信封并在传输的 `DATA` 中移除 `Bcc` 头。`npm test` 中的本地模拟 SMTP 回归测试覆盖此行为。
@@ -55,7 +55,7 @@ dsh plugin --profile desktop add ./
 
 ## 已知限制
 
-- 密码当前以 0600 权限明文落盘；对高安全需求，请限制本机账户权限或等待后续迁移到 DSH 凭据/系统钥匙串。
+- 密码当前以明文落盘（POSIX 文件权限 `0600`）；Windows 上不具备等效保护。对高安全需求，请限制本机账户权限或等待后续迁移到 DSH 凭据/系统钥匙串。
 - 草稿邮件会保留 `Bcc:` 头以便继续编辑；只有实际发送的副本会由 Himalaya 移除该头。
 - 少数 IMAP 服务的搜索能力有限，插件可能退回对已加载页面的本地筛选。
 
