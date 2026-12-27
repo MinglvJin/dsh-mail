@@ -1,8 +1,8 @@
 # Third-party notices
 
-`@ander_kim/dsh-mail` is licensed under the MIT License (see `LICENSE`).
+`@ander_kim/dsh-mail` is licensed under the MIT + NO CLAUDE License (MITNC-1.0) (see `LICENSE`).
 
-Some interface icons in `src/client.js` (and the generated `lib/client.js`) are based on or adapted from the Feather Icons and Lucide icon sets. Their licenses are reproduced below.
+Some interface icons in `src/client.js` (and the generated `lib/client.js`) are based on or adapted from the Feather Icons and Lucide icon sets. Those third-party icon portions remain under their respective licenses; their notices are reproduced unchanged below.
 
 ## Feather Icons
 
