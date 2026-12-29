@@ -1,6 +1,6 @@
 {
   "name": "@ander_kim/dsh-mail",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DeepSeek Harness 邮件应用插件：以 Himalaya 为邮件引擎，提供收件箱、阅读、撰写、回复、转发与多账户管理。",
   "type": "module",
   "main": "./lib/index.js",
@@ -56,7 +56,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.3.0-rc.5 <0.4.0"
+    "dsh": ">=0.3.0-rc.5 <0.5.0"
   },
   "publishConfig": {
     "access": "public"

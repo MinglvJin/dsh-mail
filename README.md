@@ -14,7 +14,7 @@
 
 ## 环境要求
 
-- DeepSeek Harness `>=0.3.0-rc.5 <0.4.0`（当前验证版本 `0.3.0-rc.5`）。
+- DeepSeek Harness `>=0.3.0-rc.5 <0.5.0`（本机运行验证版本 `0.3.0-rc.5`；0.4.0-rc.2 经静态兼容性分析确认，0.4.0 正式版尚未实测）。
 - [Himalaya](https://github.com/pimalaya/himalaya) **>= 2.2.1**。该版本修复了 SMTP 发送时可能泄露 Bcc 头的问题；插件发送前也会检查版本。
 - 平台状态：macOS 已验证；Linux 与 Windows 尚未实测（Windows 上文件权限语义与 POSIX 不同，不能视为等效保护）。
 
